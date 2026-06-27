@@ -1,0 +1,47 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# PyTorch model weights (large binaries — download/train separately)
+*.pt
+*.pth
+
+# Training runs output
+runs/
+
+# Bot runtime files
+logs/
+stats.json
+before_attack.png
+screenshot.png
+feature_detection_result.png
+
+# Training dataset images (large — not committed)
+coc_detector/dataset/images/
+coc_bot/yolo/screenshots/
+
+# Large installer
+coc_bot/vs_BuildTools.exe
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# IDEs
+.vscode/
+.idea/
+*.suo
+*.user
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini

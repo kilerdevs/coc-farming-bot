@@ -1,0 +1,82 @@
+# Configuration for the Clash of Clans farming bot.
+# Edit this file to tune behavior without touching the code.
+
+device:
+  # ADB serial of the target device/emulator. Leave null to use
+  # whatever adbutils.adb.device() picks by default.
+  serial: null
+
+paths:
+  model_path: "runs/train/air_defense_detector/weights/best.pt"
+  templates_dir: "templates"
+  stats_file: "stats.json"
+  log_file: "logs/bot.log"
+
+thresholds:
+  # Minimum combined gold + elixir loot required to attack a base.
+  min_earning: 800000
+  # Stop spending if own gold reserve drops below this (currently informational).
+  own_gold_limit: 300000
+  # How many earthquake spells to deploy in total per attack.
+  earthquake_count: 11
+  # Confidence threshold for the air-defense YOLO detector.
+  air_defense_conf: 0.3
+  # Confidence (%) above which "return_home" template means base was destroyed.
+  destroyed_home_confidence: 80
+
+behavior:
+  # Chance per cycle to back out of an attack after matchmaking.
+  skip_attack_chance: 0.08
+  # Chance per cycle to perform an idle "check some shit" action after a battle.
+  idle_check_chance: 0.2
+
+recovery:
+  # Max attempts when waiting for a template to appear on screen.
+  template_max_attempts: 5
+  # Delay (seconds) between template-matching retries.
+  template_retry_delay: 1.0
+  # Max attempts to reconnect to the ADB device if it drops.
+  adb_max_reconnect_attempts: 5
+  # Delay (seconds) between ADB reconnect attempts.
+  adb_reconnect_delay: 3.0
+
+# Predefined tap positions (pixel coordinates on the 1080p game screen).
+spawns:
+  dragon_spawns:
+    - [402, 713]
+    - [249, 438]
+    - [1334, 835]
+    - [1640, 587]
+    - [1588, 384]
+    - [480, 253]
+    - [733, 90]
+    - [1347, 199]
+    - [1104, 45]
+  fixed_earthquake_spawns:
+    - [868, 580]
+    - [1066, 630]
+    - [1167, 540]
+    - [935, 447]
+    - [820, 504]
+    - [718, 494]
+    - [772, 376]
+    - [1047, 357]
+    - [1202, 513]
+    - [905, 710]
+    - [881, 363]
+  rest_spawn_positions:
+    - [1368, 774]
+    - [413, 727]
+    - [563, 204]
+    - [1221, 154]
+  check_builder_tab:
+    - [964, 69]
+    - [1441, 629]
+  check_chat:
+    - [91, 478]
+    - [782, 486]
+  check_super_troops:
+    - [346, 244]
+    - [1481, 587]
+    - [1703, 82]
+    - [1649, 104]
